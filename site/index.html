@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Linkspan: a REST API for QuickBooks Desktop</title>
+  <meta name="description" content="Linkspan turns QuickBooks Desktop into a REST API. It speaks the Web Connector and qbXML so your app can read and write customers, items, invoices, bills and payments in JSON. Free, open source, and you host it.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#0A1B2D">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="docs.css">
+</head>
+<body>
+  <header class="top">
+    <img src="logo.svg" alt="Linkspan" width="170" height="51">
+    <nav><a href="app/#demo">Try the demo</a><a href="https://github.com/amancollective/linkspan/blob/main/docs/api.md">API reference</a><a href="https://github.com/amancollective/linkspan">GitHub</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>QuickBooks Desktop, with a REST API.</h1>
+      <p>Thousands of businesses still run QuickBooks Desktop, and syncing with it means SOAP, qbXML and a Web Connector your customers have to look after. Linkspan does that part. Your app reads and writes customers, items, invoices, bills and payments in JSON, and gets errors written for people.</p>
+      <p class="cta"><a class="btn primary" href="app/#demo">Try the demo</a><a class="btn" href="https://github.com/amancollective/linkspan#install-it">Install it</a></p>
+      <img class="shot" src="example.png" alt="Linkspan's dashboard for Harbor Supply Co. showing it synced, with counts of customers, items, invoices, bills and payments, next to an API request for open invoices and its JSON answer." width="1400" height="740">
+    </section>
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="flow">
+        <li><b>Add a connection.</b> One per company file. Linkspan gives you a .qwc file and a password.</li>
+        <li><b>Your customer opens the .qwc file in the Web Connector.</b> It's free from Intuit and runs next to QuickBooks. Every few minutes it calls Linkspan.</li>
+        <li><b>Your app uses JSON.</b> Reads come from Linkspan's copy, which it keeps up to date. Changes wait for the next Web Connector run, and a webhook tells you how they went.</li>
+      </ol>
+<pre>curl https://linkspan.yourcompany.com/v1/invoices?status=open \
+  -H "Authorization: Bearer $LINKSPAN_KEY"</pre>
+    </section>
+    <section class="card">
+      <h2>What it does</h2>
+      <ul class="feats">
+        <li><b>Five types, read and write</b>Customers, items, invoices, bills and payments, with filters and cursor paging.</li>
+        <li><b>Only what changed</b>After the first sync, each run asks QuickBooks only for what changed or was deleted.</li>
+        <li><b>Errors for people</b>"The customer "Harbor Supply" doesn't exist in this company file" instead of 3140.</li>
+        <li><b>Checked before it's queued</b>Lengths, dates and amounts are checked against QuickBooks' rules when your app sends them.</li>
+        <li><b>A status for every customer</b>When the Web Connector last called, what it did, and what went wrong.</li>
+        <li><b>Signed webhooks</b>Each change QuickBooks accepts or refuses is posted to your app.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <h2>Want help?</h2>
+      <p>Linkspan is made by Aman Dudeja. To get it set up for your product and your customers, get in touch at <a href="https://amandudeja.com">amandudeja.com</a>.</p>
+    </section>
+  </main>
+  <footer class="foot">Linkspan is open source under the GNU AGPL, version 3. The demo's company file is made up, and its QuickBooks is pretend. QuickBooks and QuickBooks Web Connector belong to Intuit; Linkspan isn't connected with Intuit.</footer>
+</body>
+</html>

@@ -1,0 +1,34 @@
+name: Something's broken
+description: Linkspan isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - The Web Connector or .qwc file
+        - Syncing
+        - The REST API
+        - Errors
+        - The dashboard
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: If QuickBooks refused a request, paste the qbXML request and response from the dashboard's log or your Web Connector log, with names and amounts changed. Never paste API keys or Web Connector passwords. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Docker, QuickBooks Desktop Pro 2024 on Windows 11
